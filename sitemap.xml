@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.wpfxy.cc/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/categories/airport-selection/</loc>
@@ -22,19 +22,19 @@
   </url>
   <url>
     <loc>https://www.wpfxy.cc/categories/network-basics/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/categories/network-basics/page/2/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/categories/network-basics/page/3/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/categories/network-basics/page/4/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/categories/privacy-review/</loc>
@@ -50,27 +50,27 @@
   </url>
   <url>
     <loc>https://www.wpfxy.cc/page/2/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/page/3/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/page/4/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/page/5/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/page/6/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/page/7/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/posts/99ba-plans-guide-2026/</loc>
@@ -185,6 +185,10 @@
     <lastmod>2026-11-28T17:50:18Z</lastmod>
   </url>
   <url>
+    <loc>https://www.wpfxy.cc/posts/dns-qname-minimisation-evidence/</loc>
+    <lastmod>2026-12-01T01:24:50Z</lastmod>
+  </url>
+  <url>
     <loc>https://www.wpfxy.cc/posts/dns-refused-policy-response-check/</loc>
     <lastmod>2026-11-28T17:50:18Z</lastmod>
   </url>
@@ -194,7 +198,7 @@
   </url>
   <url>
     <loc>https://www.wpfxy.cc/posts/dns-serve-stale-resolver-evidence/</loc>
-    <lastmod>2026-11-30T01:26:01Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/posts/dns-short-ttl-speed-meaning/</loc>
@@ -242,7 +246,7 @@
   </url>
   <url>
     <loc>https://www.wpfxy.cc/posts/flybit-plans-guide-2026/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/posts/flybit-service-profile/</loc>
@@ -378,15 +382,19 @@
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/dns/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/dns/page/2/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/dns/page/3/</loc>
-    <lastmod>2026-11-30T01:26:06Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.wpfxy.cc/tags/dns/page/4/</loc>
+    <lastmod>2026-12-01T01:24:50Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/flybit/</loc>
@@ -422,15 +430,15 @@
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/troubleshooting/</loc>
-    <lastmod>2026-11-29T01:23:09Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/troubleshooting/page/2/</loc>
-    <lastmod>2026-11-29T01:23:09Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/troubleshooting/page/3/</loc>
-    <lastmod>2026-11-29T01:23:09Z</lastmod>
+    <lastmod>2026-12-01T01:24:55Z</lastmod>
   </url>
   <url>
     <loc>https://www.wpfxy.cc/tags/windows/</loc>
