@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN" class="dark" data-color-mode="dark" data-theme="star-route-guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？ · 星航指南-机场测评</title>
+<meta name="description" content="DNSSEC 的 DS 和 DNSKEY 怎样核对？按父区和子区读记录，比对密钥标签、算法和摘要，区分委派记录与解析器验证结果。">
+<meta name="keywords" content="机场推荐,DNSSEC,DS 记录,DNSKEY,密钥标签,域名解析排查">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/">
+<meta property="og:title" content="DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？">
+<meta property="og:description" content="DNSSEC 的 DS 和 DNSKEY 怎样核对？按父区和子区读记录，比对密钥标签、算法和摘要，区分委派记录与解析器验证结果。">
+<meta property="og:url" content="https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="星航指南-机场测评">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.wpfxy.cc/assets/media/56246c85-5e5d-4f69-98cb-76ad3d8bab02.webp"><meta property="og:image:alt" content="DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？">
+<meta name="twitter:description" content="DNSSEC 的 DS 和 DNSKEY 怎样核对？按父区和子区读记录，比对密钥标签、算法和摘要，区分委派记录与解析器验证结果。">
+<meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-07T09:34:22&#43;08:00"><meta property="article:modified_time" content="2026-12-07T09:34:40&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="故障排查">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-07T09:34:40+08:00","datePublished":"2026-12-07T09:34:22+08:00","description":"DNSSEC 的 DS 和 DNSKEY 怎样核对？按父区和子区读记录，比对密钥标签、算法和摘要，区分委派记录与解析器验证结果。","headline":"DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/","name":"DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？","position":2}]}]}</script>
+
+<script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/search.css"><script defer src="https://www.wpfxy.cc/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/guide.css?v=2.1.5">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/reader.css">
+<link rel="icon" href="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/artalk.css"><script defer src="https://www.wpfxy.cc/assets/theme/artalk.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/theme.js?v=2.1.5"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/reader.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/viewer.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.wpfxy.cc/assets/theme/interactions.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/guide.js?v=2.1.5"></script>
+
+
+<script defer src="https://www.wpfxy.cc/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-ZH5EMJLD09" data-site-hosts="www.wpfxy.cc"></script></head>
+
+<body class="reader-page star-guide article-page"><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="header wrap header-inner"><a class="brand" href="https://www.wpfxy.cc/" aria-label="星航指南首页"><img class="brand-logo" src="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png" alt="" width="38" height="38">星航指南-机场测评<span class="brand-caption">FLYBIT / 99BA<br>机场选择与使用指南</span></a><nav id="site-navigation" aria-label="主导航"><a href="https://www.wpfxy.cc/">首页</a><a href="https://www.wpfxy.cc/posts/flybit-99ba-airport-guide/">套餐对比</a><a href="https://www.wpfxy.cc/posts/getting-started-tutorials/">使用教程</a><a href="https://www.wpfxy.cc/posts/client-tools-download/">工具下载</a><a href="https://www.wpfxy.cc/posts/frequently-asked-questions/">常见问题</a><a href="https://www.wpfxy.cc/posts/airport-review-editorial-standard/">关于我们</a><a href="https://www.wpfxy.cc/posts/network-tools/">网络工具</a></nav><a class="nav-cta" href="https://www.wpfxy.cc/#services">选择服务</a><a class="search-toggle" href="https://www.wpfxy.cc/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a><button class="mobile-nav-toggle" id="menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true">☰</span></button></div></header><div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="content-page wrap">
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.wpfxy.cc/">星航指南-机场测评</a></li><li><span aria-current="page">DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？</span></li></ol></nav>
+<div class="reading-layout">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>文章</div>
+<h1 data-pagefind-meta="title">DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？</h1>
+<div class="metadata" data-pagefind-ignore><span>星航</span><time datetime="2026-12-07T09:34:22&#43;08:00">2026-12-07</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.wpfxy.cc/categories/network-basics/">网络技术</a></div>
+</header>
+<div class="prose managed-prose"><p>排查机场域名解析时，查到 DS 和 DNSKEY 只能说明看到两类记录。要判断一条父区 DS 是否对应子区目前发布的键，先确认查询对象和权威端，再筛选密钥标签和算法，最后核对摘要。以下方法适合对自有域名和取得授权的测试域名做只读核验。</p>
+<h2 id="heading">先确定两条记录从哪一区取得</h2>
+<p>DS 记录在父区的委派点发布，DNSKEY 在子区顶点发布。两者的记录所有者名称可以相同，但回答它们的权威区域不同。从既有 DNS 控制台或运营方提供的正式记录确认父区、子区和各自权威服务器，避免只看某个递归缓存混在同一次调查里。</p>
+<p><img src="https://www.wpfxy.cc/assets/media/56246c85-5e5d-4f69-98cb-76ad3d8bab02.webp" alt="父区的 DS 摘要卡指向子区的 DNSKEY 公钥记录"></p>
+<p><em>示意图。DS 发布在父区，指向子区的一把 DNSKEY，验证时还需按摘要类型核对摘要。</em></p>
+<h2 id="heading-1">标签和算法只用来挑候选</h2>
+<p>以下命令里的大写占位符都要换成真实的测试区与权威服务器。保持同一调查时段，并原样保留记录列表和 TTL。常用查询形式如下：</p>
+<pre><code class="language-text">dig @PARENT_NS CHILD_ZONE DS +norecurse +dnssec
+dig @CHILD_NS CHILD_ZONE DNSKEY +norecurse +dnssec +multiline +rrcomments
+</code></pre>
+<p>DS 的数据字段依次给出密钥标签、算法、摘要类型和摘要。对照 DNSKEY 的算法和工具显示的密钥 ID 后，仍需按该 DS 的摘要类型，把规范化的记录所有者名称与 DNSKEY 的 RDATA 算出摘要。配置界面若同时给出预期 DS，先对齐域名、密钥和摘要类型再逐字比对。RFC 4034 特别说明，标签可能重复，算法也可能相同。两项一致只能缩小候选范围。</p>
+<p>假设有一条虚构 DS 标出标签 <code>43210</code>、算法 <code>13</code> 和摘要类型 <code>2</code>。子区一把键也显示标签 <code>43210</code> 与算法 <code>13</code>，仍要比较以类型 <code>2</code> 计算的摘要。父区可以同时有多条 DS，子区也可能有多把键。展示并核对整组记录，保留不同权威服务器在变更窗口给出的证据，才能判断某一候选的错配是否影响整条链。</p>
+<h2 id="heading-2">用可信递归服务验证一次实际查询</h2>
+<p>最后，用平时可信且支持 DNSSEC 验证的递归服务查询实际需要的记录类型，记录状态、答案和认证结果。成功校验还涉及父区的认证链和子区 DNSKEY 集合的签名。若权威端记录已经匹配、递归端仍报错，补记两端 TTL、结果时间与是否刚轮换密钥，交给域名管理方按计划排查。一次递归查询失败可能还有其他原因。用于机场推荐的选购记录时，把查询失败、委派证据和实际连接体验留在不同字段里。</p>
+<h2 id="heading-3">来源</h2>
+<p>核验日期 2026-12-07（北京时间）。</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4034.html#section-5">RFC 4034 第 5 节：DS 记录与摘要字段</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4035.html#section-5.2">RFC 4035 第 2.4 与 5.2 节：DS 委派和验证条件</a></li>
+<li><a href="https://bind9.readthedocs.io/en/stable/manpages.html#dig-dns-lookup-utility">ISC BIND 手册：dig 查询方式和记录注释</a></li>
+</ul>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.wpfxy.cc/tags/dns/"># DNS</a><a href="https://www.wpfxy.cc/tags/troubleshooting/"># 故障排查</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.wpfxy.cc/posts/flybit-plans-guide-2026/">← 上一篇</a><a href="https://www.wpfxy.cc/posts/guangsuyun-risk-warning-annual-client-delivery-refund-followup-20261206/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+<aside class="article-sidebar article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先确定两条记录从哪一区取得</a><a class="level-2" href="#heading-1">标签和算法只用来挑候选</a><a class="level-2" href="#heading-2">用可信递归服务验证一次实际查询</a><a class="level-2" href="#heading-3">来源</a></nav></aside>
+</aside></div></main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div><footer class="site-footer wrap footer"><div class="footer-top"><a class="brand" href="https://www.wpfxy.cc/"><img class="brand-logo" src="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png" alt="" width="32" height="32">星航指南-机场测评</a><span>FlyBit &amp; 99吧 · 合作推广信息与使用指南</span></div><nav class="footer-tools" aria-label="相关工具软件"><span class="footer-tools-label">常用工具</span><a href="https://v2rayn.2dust.link/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4M8 9l4 5 4-5"/></svg><span>v2rayN</span></a><a href="https://www.clashverge.dev/install.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8 7 3l5 3 5-3 2 5v7c0 4-3 6-7 6s-7-2-7-6zM8 12h.01M16 12h.01M10 16l2 2 2-2"/></svg><span>Clash Verge Rev</span></a><a href="https://v2rayng.2dust.link/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v10H5zM7 10V8a5 5 0 0 1 10 0v2M8 3 6 1M16 3l2-2M2 12v6M22 12v6M9 20v3M15 20v3M9 7h.01M15 7h.01"/></svg><span>v2rayNG</span></a><a href="https://stash.ws/zh/download" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v10l9 5 9-5V8M12 13v10"/></svg><span>Stash</span></a><a href="https://www.wpfxy.cc/posts/network-tools/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg><span>IP / Ping</span></a></nav><nav id="friend-links" class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav><div class="footer-bottom"><span>© 2026 星航指南</span><span>先核对信息，再做选择。</span></div><p class="footer-disclosure">合作说明：通过本站合作链接购买，本站可能获得佣金。账户、套餐、付款与售后由服务商提供。</p></footer>
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.wpfxy.cc/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.wpfxy.cc/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.wpfxy.cc/pagefind/" base-url="https://www.wpfxy.cc/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/fc20ac7d-3297-4ead-a7f9-200b51921b71/","pageTitle":"DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-8d67829c-3602-4d9b-9bb7-c2d68118fecb","views":true,"viewsBase":0}</script>
+</body></html>
