@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN" class="dark" data-color-mode="dark" data-theme="star-route-guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案 · 星航指南-机场测评</title>
+<meta name="description" content="用 dig 区分父区转介中的 DNS Glue、子区权威 A 或 AAAA 答案，以及截断时应怎样通过 TCP 复查。">
+<meta name="keywords" content="DNS Glue,父区转介,dig 权威查询,NS 委派,DNS 网络排查">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/">
+<meta property="og:title" content="dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案">
+<meta property="og:description" content="用 dig 区分父区转介中的 DNS Glue、子区权威 A 或 AAAA 答案，以及截断时应怎样通过 TCP 复查。">
+<meta property="og:url" content="https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="星航指南-机场测评">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.wpfxy.cc/assets/media/3a260a3b-f7e4-444c-b247-45c26a779457.webp"><meta property="og:image:alt" content="dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案">
+<meta name="twitter:description" content="用 dig 区分父区转介中的 DNS Glue、子区权威 A 或 AAAA 答案，以及截断时应怎样通过 TCP 复查。">
+<meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-09T09:30:07&#43;08:00"><meta property="article:modified_time" content="2026-12-09T09:30:39&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="故障排查">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-09T09:30:39+08:00","datePublished":"2026-12-09T09:30:07+08:00","description":"用 dig 区分父区转介中的 DNS Glue、子区权威 A 或 AAAA 答案，以及截断时应怎样通过 TCP 复查。","headline":"dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/","name":"dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案","position":2}]}]}</script>
+
+<script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/search.css"><script defer src="https://www.wpfxy.cc/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/guide.css?v=2.1.5">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/reader.css">
+<link rel="icon" href="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/artalk.css"><script defer src="https://www.wpfxy.cc/assets/theme/artalk.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/theme.js?v=2.1.5"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/reader.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/viewer.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.wpfxy.cc/assets/theme/interactions.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/guide.js?v=2.1.5"></script>
+
+
+<script defer src="https://www.wpfxy.cc/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-ZH5EMJLD09" data-site-hosts="www.wpfxy.cc"></script></head>
+
+<body class="reader-page star-guide article-page"><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="header wrap header-inner"><a class="brand" href="https://www.wpfxy.cc/" aria-label="星航指南首页"><img class="brand-logo" src="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png" alt="" width="38" height="38">星航指南-机场测评<span class="brand-caption">FLYBIT / 99BA<br>机场选择与使用指南</span></a><nav id="site-navigation" aria-label="主导航"><a href="https://www.wpfxy.cc/">首页</a><a href="https://www.wpfxy.cc/posts/flybit-99ba-airport-guide/">套餐对比</a><a href="https://www.wpfxy.cc/posts/getting-started-tutorials/">使用教程</a><a href="https://www.wpfxy.cc/posts/client-tools-download/">工具下载</a><a href="https://www.wpfxy.cc/posts/frequently-asked-questions/">常见问题</a><a href="https://www.wpfxy.cc/posts/airport-review-editorial-standard/">关于我们</a><a href="https://www.wpfxy.cc/posts/network-tools/">网络工具</a></nav><a class="nav-cta" href="https://www.wpfxy.cc/#services">选择服务</a><a class="search-toggle" href="https://www.wpfxy.cc/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a><button class="mobile-nav-toggle" id="menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true">☰</span></button></div></header><div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="content-page wrap">
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.wpfxy.cc/">星航指南-机场测评</a></li><li><span aria-current="page">dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案</span></li></ol></nav>
+<div class="reading-layout">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>文章</div>
+<h1 data-pagefind-meta="title">dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案</h1>
+<div class="metadata" data-pagefind-ignore><span>星航</span><time datetime="2026-12-09T09:30:07&#43;08:00">2026-12-09</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.wpfxy.cc/categories/network-basics/">网络技术</a></div>
+</header>
+<div class="prose managed-prose"><p>维护自己管理的域名时，父区转介里的附加地址与子区权威服务器回答中的 A 记录有差异，应该先记录哪一份？先分清各自的作用。父区的 NS 委派告诉解析器下一步去问哪些服务器；如果名字服务器本身也在刚委派的子区内，父区提供的附加地址可以帮助解析器先找到它。这类地址称为 Glue（胶水记录）。</p>
+<h2 id="heading">在同一份转介里对应名字和地址</h2>
+<p>查父区时，先在 <code>AUTHORITY SECTION</code> 找委派点的 NS，再去 <code>ADDITIONAL SECTION</code> 找名字与 NS 一致的 A 或 AAAA。附加区也可能出现其他内容。先对齐记录名和类型，尤其别把 <code>www</code> 的网站地址当成名字服务器地址。RFC 9471 要求父区权威服务器返回已有的区内名字服务器 Glue。所选传输放不下时，响应应设置 <code>TC</code> 来标记截断。</p>
+<p><img src="https://www.wpfxy.cc/assets/media/3a260a3b-f7e4-444c-b247-45c26a779457.webp" alt="父区提供带定位图标的地址卡，沿箭头找到右侧子区并读取记录"></p>
+<p><em>示意图。父区提供到达子区名称服务器的地址，实际记录要向负责它的权威服务器核对。</em></p>
+<h2 id="heading-1">对自己管理的区域做两次只读查询</h2>
+<p>下面的 <code>.example</code> 和 <code>192.0.2.*</code> 都是文档占位。使用你有权诊断的实际区域、父区权威地址和已知子区权威地址替换。先用可信的配置记录确认两个服务器分别负责哪一层。</p>
+<pre><code class="language-sh">dig @192.0.2.53 www.edge.example. A +norecurse +noall +comments +authority +additional
+dig @192.0.2.80 ns1.edge.example. A +norecurse +noall +comments +answer
+</code></pre>
+<p>第一条从父区转介里寻找 <code>edge.example.</code> 的 NS，并摘录这台 <code>ns1</code> 对应的附加 A。第二条向子区权威服务器直接查 <code>ns1</code> 的 A，查看 <code>aa</code> 标记和 ANSWER 中的记录。需要核对 IPv6 时，把第二条的查询类型换成 <code>AAAA</code>，对比第一份转介里同名的 AAAA。若保存的 UDP 响应带 <code>TC</code>，向同一个父区地址加 <code>+tcp</code> 重复第一条，并记录完整附加区。dig 在默认条件下也可能自动改用 TCP。</p>
+<h2 id="heading-2">地址不一致时保留哪几项证据</h2>
+<p>记录查询时间、父区与子区服务器地址、记录名、类型和返回的地址集合，先同名同类型比对。地址暂时不同，分开核对注册端的 Glue 与子区区域数据是否符合计划；有多个权威服务器时，再按相同方法核实各自结果。单次转介展示的地址只说明该响应给出了什么。若机场面板或节点域名访问异常，还应在最后另测实际使用的服务域名，把委派问题和应用连接结果分开记。</p>
+<h2 id="heading-3">来源</h2>
+<p>核验日期 2026-12-09（北京时间）。</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9471.html">IETF RFC 9471 DNS 转介中的 Glue 要求</a></li>
+<li><a href="https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility">ISC BIND 官方 dig 手册</a></li>
+</ul>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.wpfxy.cc/tags/dns/"># DNS</a><a href="https://www.wpfxy.cc/tags/troubleshooting/"># 故障排查</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.wpfxy.cc/posts/flybit-plans-guide-2026/">← 上一篇</a><a href="https://www.wpfxy.cc/posts/dns-https-ipv4hint-target-address-check/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+<aside class="article-sidebar article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">在同一份转介里对应名字和地址</a><a class="level-2" href="#heading-1">对自己管理的区域做两次只读查询</a><a class="level-2" href="#heading-2">地址不一致时保留哪几项证据</a><a class="level-2" href="#heading-3">来源</a></nav></aside>
+</aside></div></main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div><footer class="site-footer wrap footer"><div class="footer-top"><a class="brand" href="https://www.wpfxy.cc/"><img class="brand-logo" src="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png" alt="" width="32" height="32">星航指南-机场测评</a><span>FlyBit &amp; 99吧 · 合作推广信息与使用指南</span></div><nav class="footer-tools" aria-label="相关工具软件"><span class="footer-tools-label">常用工具</span><a href="https://v2rayn.2dust.link/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4M8 9l4 5 4-5"/></svg><span>v2rayN</span></a><a href="https://www.clashverge.dev/install.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8 7 3l5 3 5-3 2 5v7c0 4-3 6-7 6s-7-2-7-6zM8 12h.01M16 12h.01M10 16l2 2 2-2"/></svg><span>Clash Verge Rev</span></a><a href="https://v2rayng.2dust.link/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v10H5zM7 10V8a5 5 0 0 1 10 0v2M8 3 6 1M16 3l2-2M2 12v6M22 12v6M9 20v3M15 20v3M9 7h.01M15 7h.01"/></svg><span>v2rayNG</span></a><a href="https://stash.ws/zh/download" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v10l9 5 9-5V8M12 13v10"/></svg><span>Stash</span></a><a href="https://www.wpfxy.cc/posts/network-tools/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg><span>IP / Ping</span></a></nav><nav id="friend-links" class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav><div class="footer-bottom"><span>© 2026 星航指南</span><span>先核对信息，再做选择。</span></div><p class="footer-disclosure">合作说明：通过本站合作链接购买，本站可能获得佣金。账户、套餐、付款与售后由服务商提供。</p></footer>
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.wpfxy.cc/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.wpfxy.cc/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.wpfxy.cc/pagefind/" base-url="https://www.wpfxy.cc/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/344c744a-b44d-418f-8fb2-96c492bb3a6f/","pageTitle":"dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-8d67829c-3602-4d9b-9bb7-c2d68118fecb","views":true,"viewsBase":0}</script>
+</body></html>
