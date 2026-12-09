@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>v2rayN Windows 教程：下载、导入订阅与系统代理设置 · 星航指南-机场测评</title>
-<meta name="description" content="v2rayN Windows 入门教程，按官方中文下载入口挑选适配安装包，分别完成订阅分组、节点更新、内核启动与系统代理设置。用真实网页访问验证配置，而非只看延迟数字；说明订阅导入失败、有节点却无法上网及退出后的网络恢复方法，帮助分阶段定位。">
-<meta name="keywords" content="v2rayN教程,Windows代理,订阅导入">
+<meta name="description" content="v2rayN Windows 使用教程，说明如何选择安装包、导入订阅地址并更新节点，以及何时选择自动配置系统代理。按节点列表、内核状态和浏览器连接记录逐步验证。">
+<meta name="keywords" content="v2rayN Windows 教程,v2rayN 使用教程,v2rayN 导入订阅,v2rayN 自动配置系统代理">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/">
 <meta property="og:title" content="v2rayN Windows 教程：下载、导入订阅与系统代理设置">
-<meta property="og:description" content="v2rayN Windows 入门教程，按官方中文下载入口挑选适配安装包，分别完成订阅分组、节点更新、内核启动与系统代理设置。用真实网页访问验证配置，而非只看延迟数字；说明订阅导入失败、有节点却无法上网及退出后的网络恢复方法，帮助分阶段定位。">
+<meta property="og:description" content="v2rayN Windows 使用教程，说明如何选择安装包、导入订阅地址并更新节点，以及何时选择自动配置系统代理。按节点列表、内核状态和浏览器连接记录逐步验证。">
 <meta property="og:url" content="https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="星航指南-机场测评">
@@ -15,10 +15,10 @@
 <meta property="og:image" content="https://www.wpfxy.cc/assets/media/92ce98cf-0e04-4f25-ab6b-595775dea2b0.png"><meta property="og:image:alt" content="v2rayN Windows 教程：下载、导入订阅与系统代理设置">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="v2rayN Windows 教程：下载、导入订阅与系统代理设置">
-<meta name="twitter:description" content="v2rayN Windows 入门教程，按官方中文下载入口挑选适配安装包，分别完成订阅分组、节点更新、内核启动与系统代理设置。用真实网页访问验证配置，而非只看延迟数字；说明订阅导入失败、有节点却无法上网及退出后的网络恢复方法，帮助分阶段定位。">
+<meta name="twitter:description" content="v2rayN Windows 使用教程，说明如何选择安装包、导入订阅地址并更新节点，以及何时选择自动配置系统代理。按节点列表、内核状态和浏览器连接记录逐步验证。">
 <meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
-<meta name="author" content="星航"><meta property="article:published_time" content="2026-09-28T17:29:43&#43;08:00"><meta property="article:modified_time" content="2026-12-05T19:58:35&#43;08:00"><meta property="article:tag" content="Windows"><meta property="article:tag" content="客户端配置"><meta property="article:tag" content="订阅安全">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-05T19:58:35+08:00","datePublished":"2026-09-28T17:29:43+08:00","description":"v2rayN Windows 入门教程，按官方中文下载入口挑选适配安装包，分别完成订阅分组、节点更新、内核启动与系统代理设置。用真实网页访问验证配置，而非只看延迟数字；说明订阅导入失败、有节点却无法上网及退出后的网络恢复方法，帮助分阶段定位。","headline":"v2rayN Windows 教程：下载、导入订阅与系统代理设置","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/","name":"v2rayN Windows 教程：下载、导入订阅与系统代理设置","position":2}]}]}</script>
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-09-28T17:29:43&#43;08:00"><meta property="article:modified_time" content="2026-12-10T00:51:18&#43;08:00"><meta property="article:tag" content="Windows"><meta property="article:tag" content="客户端配置"><meta property="article:tag" content="订阅安全">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-10T00:51:18+08:00","datePublished":"2026-09-28T17:29:43+08:00","description":"v2rayN Windows 使用教程，说明如何选择安装包、导入订阅地址并更新节点，以及何时选择自动配置系统代理。按节点列表、内核状态和浏览器连接记录逐步验证。","headline":"v2rayN Windows 教程：下载、导入订阅与系统代理设置","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/v2rayn-windows-subscription-setup/","name":"v2rayN Windows 教程：下载、导入订阅与系统代理设置","position":2}]}]}</script>
 
 <script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
@@ -52,21 +52,21 @@
 <div class="chips" data-pagefind-ignore><a href="https://www.wpfxy.cc/categories/client-tutorials/">客户端教程</a></div>
 </header>
 <div class="prose managed-prose"><p>Windows 上使用 v2rayN 的基本顺序是：从<a href="https://v2rayn.2dust.link/">官方中文下载页</a>选择匹配设备的程序，导入自己的订阅并更新节点，选择节点启动内核，再为需要的应用启用代理接管。看到节点或延迟数值不等于浏览器已经走代理，最后还要检查真实访问和连接记录。下面按下载、导入、连接、验证逐步说明。</p>
-<p>本文按官方文档整理通用流程，资料核对于 2026 年 9 月 28 日。不同版本的按钮名称可能变化，应以当前界面与项目说明为准。</p>
+<p>基础流程整理于 2026 年 9 月 28 日。订阅分组和系统代理说明于 2026 年 12 月 10 日按项目 Wiki 复核。</p>
 <p><img src="https://www.wpfxy.cc/assets/media/92ce98cf-0e04-4f25-ab6b-595775dea2b0.png" alt="v2rayN：导入后还要验收（原创图解）"></p>
 <p><em>图解：流程示意：具体菜单名称随客户端版本变化。</em></p>
 <h2 id="1-">1. 从官方入口选择匹配版本</h2>
-<p>先在系统信息中确认设备架构，再从 <a href="https://v2rayn.2dust.link/">v2rayN 官网中文下载页</a>选择安装包。官方<a href="https://github.com/2dust/v2rayN/wiki/Release-files-introduction">发布文件介绍</a>区分 Windows x64 与 arm64 包，以及不同界面实现。不要因为文件名里都有 Windows 就随意选择。</p>
+<p>首次下载时，先核对 Windows 的系统类型，再从 <a href="https://v2rayn.2dust.link/">v2rayN 开发者下载页</a>选择对应架构。若发布页同时列出多个压缩包，可查<a href="/posts/client-tools-download/">Windows x64 与 ARM64 文件名对照</a>，或查看开发者的<a href="https://github.com/2dust/v2rayN/wiki/Release-files-introduction">发布文件介绍</a>。</p>
 <p>对于便携包，先完整解压到自己有写入权限的固定目录，不要直接在压缩包内运行。已有配置时先备份，记录程序与内核版本，避免覆盖后无法还原。</p>
-<h2 id="2-">2. 新建订阅分组并更新</h2>
-<p>在订阅分组管理中新增分组，填写便于辨认的备注，把服务后台提供的订阅地址放入地址栏并保存。然后对这个分组执行更新，观察是否返回节点及错误信息。</p>
+<h2 id="2-">2. 导入订阅地址，更新分组中的节点</h2>
+<p>打开服务商账户，复制为 v2rayN 提供的订阅地址。在「订阅分组」中新增分组，填写一个自己认得的名称，粘贴地址后保存，再更新该分组。切换到刚创建的分组，检查列表里是否出现服务器条目。若刚粘贴的是登录页地址，返回账户重新复制订阅链接。</p>
 <p>官方<a href="https://github.com/2dust/v2rayN/wiki/Description-of-subscription">订阅功能说明</a>列出了支持的协议和格式。链接可下载与格式可识别是两个条件；若返回网页、登录页或不匹配格式，仍可能导入失败。</p>
 <p>不要公开订阅链接，也不要在求助截图中展示地址栏。导入失败时先阅读<a href="/posts/subscription-http-error-triage/">订阅错误分层排查</a>。</p>
 <h2 id="3-">3. 选择节点并确认内核启动</h2>
 <p>在分组中选择一个节点设为当前使用，查看运行状态和日志。先固定一个节点完成连接，不要同时启用自动切换、链式代理和多套复杂规则。</p>
 <p>如果节点已列出，但日志提示内核启动失败，应检查内核文件、配置兼容和本地端口冲突。这一阶段失败时，反复更换浏览器或目标网站通常不能解决根因。</p>
 <h2 id="4-">4. 开启所需接管方式</h2>
-<p>对于遵循 Windows 系统代理的应用，可以先使用客户端的系统代理功能。对需要更广范围接管的应用，再查阅当前版本的 TUN 说明和权限要求。系统代理、路由规则与 TUN 解决的问题不同，不必一开始全部叠加。</p>
+<p>在允许自己管理代理的 Windows 设备上，若要让遵循系统设置的浏览器使用 v2rayN，可在系统代理菜单选择「自动配置系统代理」。「不改变系统代理」会保留 Windows 当前已有的配置。选好后，打开下一步的测试网页，同时查看客户端的连接记录，确认浏览器请求进入哪个出站。不同版本的菜单文字请对照<a href="https://github.com/2dust/v2rayN/wiki/Description-of-system-proxy-routing">开发者的系统代理说明</a>。</p>
 <p>首次验证时，关闭其他可能接管同一设备流量的代理客户端。受公司或学校管理的设备应保留原有网络要求，不随意覆盖组织配置。</p>
 <h2 id="5-">5. 用真实访问完成验收</h2>
 <p>打开一个能够明确判断成功的网页，确认页面完整加载，再查看对应连接是否进入预期节点。之后测试实际需要的应用，而不是只看节点延迟颜色。</p>
@@ -113,7 +113,7 @@
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
 <aside class="article-sidebar article-rail">
-<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#1-">1. 从官方入口选择匹配版本</a><a class="level-2" href="#2-">2. 新建订阅分组并更新</a><a class="level-2" href="#3-">3. 选择节点并确认内核启动</a><a class="level-2" href="#4-">4. 开启所需接管方式</a><a class="level-2" href="#5-">5. 用真实访问完成验收</a><a class="level-2" href="#heading">有节点和延迟，为什么浏览器仍不能用？</a><a class="level-2" href="#heading-1">退出也要验收一次</a></nav></aside>
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#1-">1. 从官方入口选择匹配版本</a><a class="level-2" href="#2-">2. 导入订阅地址，更新分组中的节点</a><a class="level-2" href="#3-">3. 选择节点并确认内核启动</a><a class="level-2" href="#4-">4. 开启所需接管方式</a><a class="level-2" href="#5-">5. 用真实访问完成验收</a><a class="level-2" href="#heading">有节点和延迟，为什么浏览器仍不能用？</a><a class="level-2" href="#heading-1">退出也要验收一次</a></nav></aside>
 </aside></div></main>
 </div>
 <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
