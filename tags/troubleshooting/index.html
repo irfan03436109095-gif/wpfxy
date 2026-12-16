@@ -2,20 +2,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>故障排查 · 星航指南-机场测评</title>
-<meta name="description" content="按错误阶段和单变量对照定位代理网络故障。">
+<title>DNS 与网络故障排查案例｜星航指南</title>
+<meta name="description" content="按故障现象查找 DNS 解析、网络连接与设备切换案例，比较查询结果、错误提示和恢复记录，判断下一步该核对什么。">
 <meta name="keywords" content="故障排查">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wpfxy.cc/tags/troubleshooting/">
-<meta property="og:title" content="故障排查">
-<meta property="og:description" content="按错误阶段和单变量对照定位代理网络故障。">
+<meta property="og:title" content="DNS 与网络故障排查案例｜星航指南">
+<meta property="og:description" content="按故障现象查找 DNS 解析、网络连接与设备切换案例，比较查询结果、错误提示和恢复记录，判断下一步该核对什么。">
 <meta property="og:url" content="https://www.wpfxy.cc/tags/troubleshooting/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星航指南-机场测评">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png"><meta property="og:image:alt" content="星航指南-机场测评">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="故障排查">
-<meta name="twitter:description" content="按错误阶段和单变量对照定位代理网络故障。">
+<meta name="twitter:title" content="DNS 与网络故障排查案例｜星航指南">
+<meta name="twitter:description" content="按故障现象查找 DNS 解析、网络连接与设备切换案例，比较查询结果、错误提示和恢复记录，判断下一步该核对什么。">
 <meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/tags/troubleshooting/#collection","@type":"CollectionPage","description":"按错误阶段和单变量对照定位代理网络故障。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"同样的 dig 命令在两台机器输出不同？先用 -r 核对 .digrc 默认选项","position":1,"url":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/"},{"@type":"ListItem","name":"dig 的 +timeout 和 +tries 怎么一起读？把等待和尝试次数分开","position":2,"url":"https://www.wpfxy.cc/posts/dig-timeout-tries-dns-attempts-audit/"},{"@type":"ListItem","name":"dig 用 DoT 查得到记录，怎样确认 DNS 服务器证书也通过了校验？","position":3,"url":"https://www.wpfxy.cc/posts/dig-dot-tls-certificate-hostname-check/"},{"@type":"ListItem","name":"dig 的 EDNS UDP 大小和实际响应字节有什么区别？","position":4,"url":"https://www.wpfxy.cc/posts/dig-edns-udp-buffer-vs-dns-reply-message-size/"},{"@type":"ListItem","name":"dig 把域名分别显示成大写和小写，怎样确认是同一个名字？","position":5,"url":"https://www.wpfxy.cc/posts/dig-dns-hostname-case-comparison/"},{"@type":"ListItem","name":"Linux 的 dig 显示 SERVER 是 127.0.0.53，上游 DNS 去哪里看？","position":6,"url":"https://www.wpfxy.cc/posts/linux-dig-local-stub-upstream-resolvectl/"},{"@type":"ListItem","name":"dig 返回的 Glue 地址是什么？分开验收父区转介与子区答案","position":7,"url":"https://www.wpfxy.cc/posts/dig-dns-parent-referral-glue-vs-child-answer/"},{"@type":"ListItem","name":"DNS 的 ipv4hint 跟 A 记录不同？先确认查的是哪个名字","position":8,"url":"https://www.wpfxy.cc/posts/dns-https-ipv4hint-target-address-check/"},{"@type":"ListItem","name":"DNSSEC 查得到 DS 和 DNSKEY，怎样确认它们能对上？","position":9,"url":"https://www.wpfxy.cc/posts/dnssec-parent-ds-child-dnskey-match/"},{"@type":"ListItem","name":"光速云跑路风险预警：年付后全超时、自研客户端与退款后续怎样核对","position":10,"url":"https://www.wpfxy.cc/posts/guangsuyun-risk-warning-annual-client-delivery-refund-followup-20261206/"}]},"name":"故障排查","url":"https://www.wpfxy.cc/tags/troubleshooting/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/tags/troubleshooting/","name":"故障排查","position":2}]}]}</script>
@@ -24,18 +24,18 @@
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/search.css"><script defer src="https://www.wpfxy.cc/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/guide.css?v=2.1.5">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/guide.css?v=2.1.6">
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/reader.css">
 <link rel="icon" href="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
 
-<script defer src="https://www.wpfxy.cc/assets/theme/theme.js?v=2.1.5"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/theme.js?v=2.1.6"></script>
 <script defer src="https://www.wpfxy.cc/assets/theme/reader.js"></script>
 <script defer src="https://www.wpfxy.cc/assets/theme/viewer.js"></script>
 <script defer src="https://www.wpfxy.cc/assets/theme/image-viewer.js"></script>
 
 <script defer src="https://www.wpfxy.cc/assets/theme/interactions.js"></script>
-<script defer src="https://www.wpfxy.cc/assets/theme/guide.js?v=2.1.5"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/guide.js?v=2.1.6"></script>
 
 
 <script defer src="https://www.wpfxy.cc/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-ZH5EMJLD09" data-site-hosts="www.wpfxy.cc"></script></head>
