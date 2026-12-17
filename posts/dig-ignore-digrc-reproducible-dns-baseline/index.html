@@ -17,8 +17,8 @@
 <meta name="twitter:title" content="同样的 dig 命令在两台机器输出不同？先用 -r 核对 .digrc 默认选项">
 <meta name="twitter:description" content="dig 的 .digrc 与 -r 怎么用？通过同解析器 A 记录对照，识别 &#43;short 等本机默认选项，并保存可复核的 DNS 检测记录。">
 <meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
-<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-16T09:23:10&#43;08:00"><meta property="article:modified_time" content="2026-12-16T09:23:49&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="故障排查">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-16T09:23:49+08:00","datePublished":"2026-12-16T09:23:10+08:00","description":"dig 的 .digrc 与 -r 怎么用？通过同解析器 A 记录对照，识别 +short 等本机默认选项，并保存可复核的 DNS 检测记录。","headline":"同样的 dig 命令在两台机器输出不同？先用 -r 核对 .digrc 默认选项","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/","name":"同样的 dig 命令在两台机器输出不同？先用 -r 核对 .digrc 默认选项","position":2}]}]}</script>
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-16T09:23:10&#43;08:00"><meta property="article:modified_time" content="2026-12-17T09:49:20&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="故障排查">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-17T09:49:20+08:00","datePublished":"2026-12-16T09:23:10+08:00","description":"dig 的 .digrc 与 -r 怎么用？通过同解析器 A 记录对照，识别 +short 等本机默认选项，并保存可复核的 DNS 检测记录。","headline":"同样的 dig 命令在两台机器输出不同？先用 -r 核对 .digrc 默认选项","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dig-ignore-digrc-reproducible-dns-baseline/","name":"同样的 dig 命令在两台机器输出不同？先用 -r 核对 .digrc 默认选项","position":2}]}]}</script>
 
 <script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
@@ -63,7 +63,7 @@ dig -r @DNS_IP example.org. A
 <h2 id="heading-1">输出差异分两组记</h2>
 <ul>
 <li><strong>显示差异。</strong> 只有其中一次打印了头部、统计或服务器行时，先让对照命令明确输出 <code>+comments +stats +answer</code>，并把配置文件可能加入的选项单独记下来。</li>
-<li><strong>答复差异。</strong> 当状态码、答复记录或服务器信息不同，记录本机出网路径、查询时间和是否为同一解析器。缓存 TTL 和答复集合本来就可能变化，需要在固定条件下再测。若默认文件还设置了查询行为，例如超时或递归选项，分别固定这些参数后再比较。</li>
+<li><strong>答复差异。</strong> 当状态码、答复记录或服务器信息不同，记录本机出网路径、查询时间和是否为同一解析器。若 Linux 上的 <code>SERVER</code> 显示 <code>127.0.0.53</code>，可参照<a href="https://www.wpfxy.cc/posts/linux-dig-local-stub-upstream-resolvectl/">本机 DNS 存根与上游解析器的核对方法</a>区分两者。缓存 TTL 和答复集合本来就可能变化，需要在固定条件下再测。若默认文件还设置了查询行为，例如超时或递归选项，分别固定这些参数后再比较。</li>
 </ul>
 <p>交付给他人复查时，记录 dig 版本、查询命令、时间、实际服务器、状态和所需记录类型，尽量保留完整输出。公开截图可遮住私人域名或局域网地址。若排查的是等待或重试，再看<a href="https://www.wpfxy.cc/posts/dig-timeout-tries-dns-attempts-audit/">dig 的 +timeout 与 +tries</a>。</p>
 <h2 id="heading-2">来源与核验日期</h2>

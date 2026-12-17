@@ -17,8 +17,8 @@
 <meta name="twitter:title" content="查 AAAA 返回 NOERROR 却没有地址？按 DNS NODATA 的线索检查">
 <meta name="twitter:description" content="DNS 查询 AAAA 显示 NOERROR 但没地址？用 dig 核对响应码、应答类别和权威区，分清 DNS NODATA 与转介。">
 <meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
-<meta name="author" content="星航"><meta property="article:published_time" content="2026-11-22T09:28:09&#43;08:00"><meta property="article:modified_time" content="2026-11-22T09:28:13&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="IPv6">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-11-22T09:28:13+08:00","datePublished":"2026-11-22T09:28:09+08:00","description":"DNS 查询 AAAA 显示 NOERROR 但没地址？用 dig 核对响应码、应答类别和权威区，分清 DNS NODATA 与转介。","headline":"查 AAAA 返回 NOERROR 却没有地址？按 DNS NODATA 的线索检查","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/","name":"查 AAAA 返回 NOERROR 却没有地址？按 DNS NODATA 的线索检查","position":2}]}]}</script>
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-11-22T09:28:09&#43;08:00"><meta property="article:modified_time" content="2026-12-17T09:49:18&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="IPv6">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-17T09:49:18+08:00","datePublished":"2026-11-22T09:28:09+08:00","description":"DNS 查询 AAAA 显示 NOERROR 但没地址？用 dig 核对响应码、应答类别和权威区，分清 DNS NODATA 与转介。","headline":"查 AAAA 返回 NOERROR 却没有地址？按 DNS NODATA 的线索检查","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dns-noerror-nodata-aaaa-check/","name":"查 AAAA 返回 NOERROR 却没有地址？按 DNS NODATA 的线索检查","position":2}]}]}</script>
 
 <script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
@@ -62,7 +62,7 @@
 dig example.com. AAAA
 </code></pre>
 <ul>
-<li><strong>A 有地址，AAAA 没有相关结果且符合 NODATA 线索。</strong> 记录此时此解析器上的 IPv4 地址结果，以及 AAAA 无数据。接着按应用实际使用的路径验证它能否通过可用地址访问。</li>
+<li><strong>A 有地址，AAAA 没有相关结果且符合 NODATA 线索。</strong> 记录此时此解析器上的 IPv4 地址结果，以及 AAAA 无数据。接着按应用实际使用的路径验证它能否通过可用地址访问。如果同一域名在只有 IPv6 的网络里仍能打开，还可核对<a href="https://www.wpfxy.cc/posts/dns64-nat64-ipv6-only-network-check/">DNS64 合成地址与 NAT64 转换的区别</a>。</li>
 <li><strong>Answer 只有 CNAME。</strong> 把别名和最终目标名分开记。按查询同一类型的思路核对别名目标，确认它是否有对应地址。</li>
 <li><strong>查到 NXDOMAIN、SERVFAIL 或超时。</strong> 分别记录名称不存在的响应、解析失败的响应或没等到答复的现象。遇到后两种情况，先确认查询对象与所用解析器可达。</li>
 </ul>
