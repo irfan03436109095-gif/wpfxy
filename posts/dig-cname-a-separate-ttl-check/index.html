@@ -17,8 +17,8 @@
 <meta name="twitter:title" content="dig 里 CNAME 和 A 的 TTL 不一样，改地址后该等哪一个？">
 <meta name="twitter:description" content="DNS 改动后，dig 显示 CNAME 与 A 各有 TTL，怎样判断缓存阶段？分开查询别名、目标地址和同一解析器，附可以照抄的记录表。">
 <meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
-<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-17T09:25:05&#43;08:00"><meta property="article:modified_time" content="2026-12-17T09:25:51&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="故障排查">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-17T09:25:51+08:00","datePublished":"2026-12-17T09:25:05+08:00","description":"DNS 改动后，dig 显示 CNAME 与 A 各有 TTL，怎样判断缓存阶段？分开查询别名、目标地址和同一解析器，附可以照抄的记录表。","headline":"dig 里 CNAME 和 A 的 TTL 不一样，改地址后该等哪一个？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/","name":"dig 里 CNAME 和 A 的 TTL 不一样，改地址后该等哪一个？","position":2}]}]}</script>
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-17T09:25:05&#43;08:00"><meta property="article:modified_time" content="2026-12-25T09:43:22&#43;08:00"><meta property="article:tag" content="DNS"><meta property="article:tag" content="故障排查">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-25T09:43:22+08:00","datePublished":"2026-12-17T09:25:05+08:00","description":"DNS 改动后，dig 显示 CNAME 与 A 各有 TTL，怎样判断缓存阶段？分开查询别名、目标地址和同一解析器，附可以照抄的记录表。","headline":"dig 里 CNAME 和 A 的 TTL 不一样，改地址后该等哪一个？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dig-cname-a-separate-ttl-check/","name":"dig 里 CNAME 和 A 的 TTL 不一样，改地址后该等哪一个？","position":2}]}]}</script>
 
 <script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
 <link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
@@ -56,7 +56,8 @@
 <p>RFC 1034 说明，查地址遇到 CNAME 通常会沿目标名称继续查。如果发起的就是 CNAME 类型查询，可以单独看到别名记录。RFC 2181 将同一名称、类和类型的一组记录归作一个 RRset，组内 TTL 应相同。这里 CNAME 与 A 的类型不同，常常连名称也不同，因此各自有 TTL。</p>
 <p><img src="https://www.wpfxy.cc/assets/media/6434e455-4311-4829-a2bf-bf389f23fe0f.webp" alt="CNAME 别名指向 A 地址，两类记录分别对应一只缓存时钟"></p>
 <p><em>示意图。别名和地址是独立缓存的记录集，各自有 TTL。时钟没有示意具体时间。</em></p>
-<p>一份<strong>虚构输出</strong>可能类似下面这样。域名和 IP 均用于文档示例。</p>
+<p>先看第二列的单位。下例中的 <code>240</code> 表示 240 秒，若另一份输出写成 <code>4m</code>，两者时长相同。可以先<a href="https://www.wpfxy.cc/posts/dig-ttlunits-ttlid-seconds-comparison/">把 dig 的 TTL 统一成秒</a>，再分别比较两条记录。</p>
+<p>下面是<strong>虚构输出</strong>，域名和 IP 均用于文档示例。</p>
 <pre><code class="language-text">edge.example.com.  240  IN  CNAME  old.example.net.
 old.example.net.    35  IN  A      192.0.2.20
 </code></pre>
