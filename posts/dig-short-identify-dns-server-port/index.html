@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN" class="dark" data-color-mode="dark" data-theme="star-route-guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dig &#43;short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？ · 星航指南-机场测评</title>
+<meta name="description" content="dig &#43;short 怎样显示 DNS 服务器？用 &#43;identify 查看响应来源的 IP 和端口，核对 SERVER 行和本地转发器的边界。">
+<meta name="keywords" content="dig &#43;identify,dig &#43;short,DNS服务器,解析器,机场推荐">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.wpfxy.cc/posts/dig-short-identify-dns-server-port/">
+<meta property="og:title" content="dig &#43;short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？">
+<meta property="og:description" content="dig &#43;short 怎样显示 DNS 服务器？用 &#43;identify 查看响应来源的 IP 和端口，核对 SERVER 行和本地转发器的边界。">
+<meta property="og:url" content="https://www.wpfxy.cc/posts/dig-short-identify-dns-server-port/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="星航指南-机场测评">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.wpfxy.cc/assets/media/d29533a2-0807-45d0-9596-69c320d0af0c.webp"><meta property="og:image:alt" content="dig &#43;short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="dig &#43;short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？">
+<meta name="twitter:description" content="dig &#43;short 怎样显示 DNS 服务器？用 &#43;identify 查看响应来源的 IP 和端口，核对 SERVER 行和本地转发器的边界。">
+<meta name="twitter:image" content="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
+<meta name="author" content="星航"><meta property="article:published_time" content="2026-12-26T14:35:00&#43;08:00"><meta property="article:modified_time" content="2026-12-26T14:35:51&#43;08:00"><meta property="article:tag" content="DNS">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.wpfxy.cc/posts/dig-short-identify-dns-server-port/#article","@type":"BlogPosting","author":{"@type":"Person","name":"星航"},"dateModified":"2026-12-26T14:35:51+08:00","datePublished":"2026-12-26T14:35:00+08:00","description":"dig +short 怎样显示 DNS 服务器？用 +identify 查看响应来源的 IP 和端口，核对 SERVER 行和本地转发器的边界。","headline":"dig +short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.wpfxy.cc/posts/dig-short-identify-dns-server-port/","@type":"WebPage"},"url":"https://www.wpfxy.cc/posts/dig-short-identify-dns-server-port/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.wpfxy.cc/","name":"星航指南-机场测评","position":1},{"@type":"ListItem","item":"https://www.wpfxy.cc/posts/dig-short-identify-dns-server-port/","name":"dig +short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？","position":2}]}]}</script>
+
+<script>document.documentElement.dataset.colorMode="dark";document.documentElement.classList.add("dark");</script>
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/search.css"><script defer src="https://www.wpfxy.cc/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/guide.css?v=2.1.6">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/reader.css">
+<link rel="icon" href="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png">
+<link rel="stylesheet" href="https://www.wpfxy.cc/assets/theme/artalk.css"><script defer src="https://www.wpfxy.cc/assets/theme/artalk.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/theme.js?v=2.1.6"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/reader.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/viewer.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.wpfxy.cc/assets/theme/interactions.js"></script>
+<script defer src="https://www.wpfxy.cc/assets/theme/guide.js?v=2.1.6"></script>
+
+
+<script defer src="https://www.wpfxy.cc/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-ZH5EMJLD09" data-site-hosts="www.wpfxy.cc"></script></head>
+
+<body class="reader-page star-guide article-page"><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="header wrap header-inner"><a class="brand" href="https://www.wpfxy.cc/" aria-label="星航指南首页"><img class="brand-logo" src="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png" alt="" width="38" height="38">星航指南-机场测评<span class="brand-caption">FLYBIT / 99BA<br>机场选择与使用指南</span></a><nav id="site-navigation" aria-label="主导航"><a href="https://www.wpfxy.cc/">首页</a><a href="https://www.wpfxy.cc/posts/flybit-99ba-airport-guide/">套餐对比</a><a href="https://www.wpfxy.cc/posts/getting-started-tutorials/">使用教程</a><a href="https://www.wpfxy.cc/posts/client-tools-download/">工具下载</a><a href="https://www.wpfxy.cc/posts/frequently-asked-questions/">常见问题</a><a href="https://www.wpfxy.cc/posts/airport-review-editorial-standard/">关于我们</a><a href="https://www.wpfxy.cc/posts/network-tools/">网络工具</a></nav><a class="nav-cta" href="https://www.wpfxy.cc/#services">选择服务</a><a class="search-toggle" href="https://www.wpfxy.cc/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a><button class="mobile-nav-toggle" id="menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true">☰</span></button></div></header><div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="content-page wrap">
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.wpfxy.cc/">星航指南-机场测评</a></li><li><span aria-current="page">dig &#43;short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？</span></li></ol></nav>
+<div class="reading-layout">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>文章</div>
+<h1 data-pagefind-meta="title">dig &#43;short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？</h1>
+<div class="metadata" data-pagefind-ignore><span>星航</span><time datetime="2026-12-26T14:35:00&#43;08:00">2026-12-26</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.wpfxy.cc/categories/network-basics/">网络技术</a></div>
+</header>
+<div class="prose managed-prose"><p>两台电脑运行同一条 <code>dig +short</code> 命令，都返回了相同的 IP。要确认它们是否向同一个解析器查询，可以给简短输出加上 <code>+identify</code>。ISC 的 BIND 9 手册说明，这个选项可以显示提供答案的服务器 IP 和端口。</p>
+<p><img src="https://www.wpfxy.cc/assets/media/d29533a2-0807-45d0-9596-69c320d0af0c.webp" alt="DNS 设备向电脑返回带有 IP 和端口标签的答案"></p>
+<p><em>示意图。简短输出可以同时保留答案和提供答案的服务器地址。</em></p>
+<h2 id="heading">让三次查询只改变输出方式</h2>
+<p>在同一台电脑、同一网络上使用 dig。例子查询公开示例域名的 A 记录，末尾的点表示完整域名。这里使用 <code>-r</code> 忽略个人配置文件的默认选项，便于复查。</p>
+<pre><code class="language-text">dig -r example.com. A +short
+dig -r example.com. A +short +identify
+dig -r example.com. A
+</code></pre>
+<p>第一条便于抄下记录值。第二条保留简短输出，同时标明回答者。第三条用默认的完整输出，找到末尾的 <code>SERVER</code> 行，核对地址和端口。三条命令分别发起查询，答案若因缓存更新或轮换发生变化，要按每次查询单独记录。</p>
+<h2 id="-ip-">两个 IP 分别是谁的</h2>
+<p>假设某次回答中的 A 记录是 <code>192.0.2.40</code>，提供答案的服务器是 <code>192.0.2.53</code>，端口为 53。这里的地址是虚构例子。前者是域名记录值，后者是 dig 这次收到回答的服务器地址。对比两台电脑的解析入口时，应该看后者。</p>
+<p>如果看到回环地址，可能是本机上的转发服务在响应。这个结果只能说明 dig 看到了哪一端，不能直接推出转发器后面的上游，也不能证明浏览器正在使用相同的解析设置。</p>
+<h2 id="heading-1">什么时候需要完整输出</h2>
+<p>简短输出为空时，先检查完整响应的状态、问题区和答案区。可参考<a href="https://www.wpfxy.cc/posts/dig-short-empty-answer-status-check/">dig 简短输出为空的排查步骤</a>。如果终端脚本只接受纯地址列表，另存一份带来源的诊断记录，避免新增的标记干扰原脚本。</p>
+<p>复查机场推荐中的 DNS 测试时，记下查询时间、名称、记录类型、回答者 IP 和端口。确认同一次查询的记录值和服务器地址没有抄反，再比较不同网络下的结果。</p>
+<h2 id="heading-2">来源与核验日期</h2>
+<p>核验于 2026-12-26（北京时间）。</p>
+<ul>
+<li><a href="https://bind9.readthedocs.io/en/stable/manpages.html#dig-dns-lookup-utility">ISC BIND 9 手册中 dig 的查询选项</a></li>
+</ul>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.wpfxy.cc/tags/dns/"># DNS</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.wpfxy.cc/posts/flybit-plans-guide-2026/">← 上一篇</a><a href="https://www.wpfxy.cc/posts/dig-ttlunits-ttlid-seconds-comparison/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+<aside class="article-sidebar article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">让三次查询只改变输出方式</a><a class="level-2" href="#-ip-">两个 IP 分别是谁的</a><a class="level-2" href="#heading-1">什么时候需要完整输出</a><a class="level-2" href="#heading-2">来源与核验日期</a></nav></aside>
+</aside></div></main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div><footer class="site-footer wrap footer"><div class="footer-top"><a class="brand" href="https://www.wpfxy.cc/"><img class="brand-logo" src="https://www.wpfxy.cc/assets/media/9952960d-a32f-46c0-b9ba-74f5c355bf27.png" alt="" width="32" height="32">星航指南-机场测评</a><span>FlyBit &amp; 99吧 · 合作推广信息与使用指南</span></div><nav class="footer-tools" aria-label="相关工具软件"><span class="footer-tools-label">常用工具</span><a href="https://v2rayn.2dust.link/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4M8 9l4 5 4-5"/></svg><span>v2rayN</span></a><a href="https://www.clashverge.dev/install.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8 7 3l5 3 5-3 2 5v7c0 4-3 6-7 6s-7-2-7-6zM8 12h.01M16 12h.01M10 16l2 2 2-2"/></svg><span>Clash Verge Rev</span></a><a href="https://v2rayng.2dust.link/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v10H5zM7 10V8a5 5 0 0 1 10 0v2M8 3 6 1M16 3l2-2M2 12v6M22 12v6M9 20v3M15 20v3M9 7h.01M15 7h.01"/></svg><span>v2rayNG</span></a><a href="https://stash.ws/zh/download" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v10l9 5 9-5V8M12 13v10"/></svg><span>Stash</span></a><a href="https://www.wpfxy.cc/posts/network-tools/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg><span>IP / Ping</span></a></nav><nav id="friend-links" class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav><div class="footer-bottom"><span>© 2026 星航指南</span><span>先核对信息，再做选择。</span></div><p class="footer-disclosure">合作说明：通过本站合作链接购买，本站可能获得佣金。账户、套餐、付款与售后由服务商提供。</p></footer>
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.wpfxy.cc/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.wpfxy.cc/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.wpfxy.cc/pagefind/" base-url="https://www.wpfxy.cc/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/ab43b531-2f3a-4ccd-b454-bbb34007b7b6/","pageTitle":"dig +short 只显示答案，怎样同时看到 DNS 服务器的 IP 和端口？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-8d67829c-3602-4d9b-9bb7-c2d68118fecb","views":true,"viewsBase":0}</script>
+</body></html>
